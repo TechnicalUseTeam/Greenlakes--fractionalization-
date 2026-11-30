@@ -79,7 +79,8 @@ export const stakesFor = (valuation: number): Stake[] =>
     price: Math.round((valuation * share) / 1000) * 1000,
   }));
 
-export const entryStake = (estate: Estate) => estate.stakes[estate.stakes.length - 1];
+export const entryStake = (estate: Estate): Stake | undefined =>
+  estate.stakes.length > 0 ? estate.stakes[estate.stakes.length - 1] : undefined;
 
 export const equalStakes = (valuation: number, count: number): Stake[] =>
   Array.from({ length: count }, () => ({

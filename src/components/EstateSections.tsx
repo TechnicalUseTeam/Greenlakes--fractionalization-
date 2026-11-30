@@ -20,6 +20,7 @@ function uniqueStakes(estate: Estate) {
 
 export function NumbersSection({ estate }: { estate: Estate }) {
   const entry = estate.stakes[estate.stakes.length - 1];
+  if (!entry) return null;
   const fee = feeFor(entry.price);
   const gst = gstFor(entry.price);
   const total = entry.price + fee + gst;
@@ -103,6 +104,7 @@ export function GrowthSection({ estate }: { estate: Estate }) {
   const index = Math.min(pickedStake, stakes.length - 1);
   const year = Math.min(pickedYear, maxYears);
   const stake = stakes[index];
+  if (!stake) return null;
   const amount = stake.price;
   const value = amount * Math.pow(1 + estate.targetIrr / 100, year);
   const gain = value - amount;

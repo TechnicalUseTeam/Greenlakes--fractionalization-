@@ -40,7 +40,8 @@ export function StakePicker({
 
 export function ShareCalculator({ estate }: { estate: Estate }) {
   const { stake, index, setIndex } = useStake(estate);
-  const entry = entryStake(estate);
+  if (!stake) return null;
+  const entry = entryStake(estate) ?? stake;
 
   return (
     <div className="share-card" data-ui>
@@ -85,6 +86,7 @@ export function ReturnsPanel({ estate }: { estate: Estate }) {
   const { stake, index, setIndex } = useStake(estate);
   const maxYears = Math.max(1, Math.round(estate.holdMonths / 12));
   const [year, setYear] = useState(maxYears);
+  if (!stake) return null;
   const amount = stake.price;
   const valueAt = (yr: number) => amount * Math.pow(1 + estate.targetIrr / 100, yr);
   const value = valueAt(year);

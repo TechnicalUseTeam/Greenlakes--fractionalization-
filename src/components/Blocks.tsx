@@ -58,7 +58,13 @@ export function EstateCard({ estate }: { estate: Estate }) {
             {open ? 'Open now' : 'Coming soon'}
           </span>
           <p className="estate-card__price">
-            Stake Value: <strong>{rupees(entry.price)}</strong>
+            {entry ? (
+              <>
+                Stake Value: <strong>{rupees(entry.price)}</strong>
+              </>
+            ) : (
+              'Register interest'
+            )}
           </p>
         </div>
       </Link>

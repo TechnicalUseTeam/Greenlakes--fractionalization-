@@ -98,29 +98,32 @@ export function Home() {
           <Reveal delay={1}>
             <div className="feat-slider">
               <div className="feat-track" ref={trackRef}>
-                {estates.map((estate) => (
-                  <div className="feat-slide" key={estate.slug}>
-                    <Link className="collection__card" to={`/estates/${estate.slug}`}>
-                      <span className="collection__media">
-                        <img src={estate.image} alt={estate.imageAlt} loading="lazy" width="1200" height="800" />
-                      </span>
-                      <span className="collection__body">
-                        <span className="collection__name">{estate.name}</span>
-                        <span className="collection__place">{estate.shortName}</span>
-                        <span className="collection__mood">{estate.mood}</span>
-                        <span className="collection__price">
-                          From {inrWords(entryStake(estate).price)} · {entryStake(estate).label}
+                {estates.map((estate) => {
+                  const entry = entryStake(estate);
+                  return (
+                    <div className="feat-slide" key={estate.slug}>
+                      <Link className="collection__card" to={`/estates/${estate.slug}`}>
+                        <span className="collection__media">
+                          <img src={estate.image} alt={estate.imageAlt} loading="lazy" width="1200" height="800" />
                         </span>
-                      </span>
-                    </Link>
-                  </div>
-                ))}
+                        <span className="collection__body">
+                          <span className="collection__name">{estate.name}</span>
+                          <span className="collection__place">{estate.shortName}</span>
+                          <span className="collection__mood">{estate.mood}</span>
+                          <span className="collection__price">
+                            {entry ? `From ${inrWords(entry.price)} · ${entry.label}` : 'Register interest'}
+                          </span>
+                        </span>
+                      </Link>
+                    </div>
+                  );
+                })}
                 {soldOut.map((p) => (
                   <div className="feat-slide" key={p.slug}>
                     <SoldOutTile
                       to={`/estates/${p.slug}`}
                       src={p.image}
-                      alt={`${p.name}, ${p.place} — sold out`}
+                      alt={`${p.name}, ${p.place} - sold out`}
                       name={p.name}
                       place={`${p.place}, India`}
                       blurb={p.summary}

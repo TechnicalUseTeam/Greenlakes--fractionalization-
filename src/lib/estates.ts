@@ -153,6 +153,16 @@ export function useEstates(): { estates: Estate[]; soldOut: SoldOutProperty[]; l
             continue;
           }
 
+          // A live estate with no valid fraction has no price to show and no
+          // page the catalogue can render safely. Keep it out of the public
+          // lists until an admin adds a valid fraction.
+          if (stakes.length === 0) {
+            if (typeof console !== 'undefined') {
+              console.warn(`Skipping estate ${docSnap.id}: no valid fractions`);
+            }
+            continue;
+          }
+
           const mapRaw = String(v.map ?? local?.map ?? (docSnap.id.includes('alibaug') ? 'alibaug' : 'nandi'));
           liveEstates.push({
             slug: docSnap.id,

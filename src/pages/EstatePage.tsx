@@ -21,6 +21,7 @@ export function EstatePage() {
 
   const pct = estate.subscribedPct;
   const entry = entryStake(estate);
+  if (!entry) return <NotFound />;
 
   return (
     <>

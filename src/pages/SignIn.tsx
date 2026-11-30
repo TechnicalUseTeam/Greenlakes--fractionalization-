@@ -429,6 +429,10 @@ export function SignIn() {
           return { id: slugify(f.label), label: f.label.trim(), share, price, totalUnits };
         });
 
+      if (form.status !== 'sold-out' && parsed.length === 0) {
+        throw new Error('Add at least one fraction with a price before publishing.');
+      }
+
       const db = getAdminDb();
       const ref = doc(db, 'estates', slug);
       const existing = editing ? await getDoc(ref) : null;
