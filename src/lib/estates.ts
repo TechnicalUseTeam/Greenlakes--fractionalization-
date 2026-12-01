@@ -13,7 +13,7 @@ import { firebaseConfigured, getAdminDb } from './firebase';
 
 // Live catalogue: Firestore estates + fractions mapped onto the site Estate
 // shape, with the bundled data.ts lists as the offline fallback. Anything the
-// admin saves in /sign-in shows up on Explore, Home and the estate pages.
+// admin saves in /admin shows up on Explore, Home and the estate pages.
 
 const localBySlug = new Map(localEstates.map((e) => [e.slug, e]));
 const localSoldBySlug = new Map(localSoldOut.map((e) => [e.slug, e]));

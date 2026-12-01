@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Contact } from './pages/Contact';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -21,7 +21,7 @@ const titles: Record<string, string> = {
   '/why-green-lakes': 'Why Green Lakes',
   '/ownership': 'Ownership & documents · Green Lakes',
   '/contact': 'Contact · Green Lakes',
-  '/sign-in': 'Admin · Green Lakes',
+  '/admin': 'Admin - Green Lakes',
 };
 
 function RouteEffects() {
@@ -50,7 +50,8 @@ export function App() {
           <Route path="/why-green-lakes" element={<Why />} />
           <Route path="/ownership" element={<Ownership />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/admin" element={<SignIn />} />
+          <Route path="/sign-in" element={<Navigate to="/admin" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

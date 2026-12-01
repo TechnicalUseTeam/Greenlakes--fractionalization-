@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom';
 import { LocationPicker, type LocationPickerValue } from '../components/LocationMap';
 import { LogoMark } from '../components/Logo';
 import { Reveal } from '../components/Reveal';
+import { UserDirectory } from '../components/admin/UserDirectory';
 import { useEstates } from '../lib/estates';
 import { firebaseConfigured, getAdminAuth, getAdminDb, getAdminStorage } from '../lib/firebase';
 
@@ -574,7 +575,7 @@ export function SignIn() {
             </h1>
             <p className="body" style={{ marginTop: 12, maxWidth: '38ch' }}>
               This area is for the Green Lakes team. Sign in with your admin
-              account to add and edit properties in the site catalogue.
+              account to manage property listings and view the member directory.
             </p>
           </Reveal>
           <Reveal delay={1}>
@@ -617,7 +618,7 @@ export function SignIn() {
     <div className="container" style={{ paddingTop: 40, paddingBottom: 80 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <LogoMark size={34} />
-        <h1 className="h3" style={{ margin: 0 }}>Property admin</h1>
+        <h1 className="h3" style={{ margin: 0 }}>Green Lakes admin</h1>
         <span className="tiny" style={{ marginLeft: 'auto' }}>{user.email}</span>
         <button className="btn btn--sm" type="button" onClick={() => { void signOut(getAdminAuth()); }}>
           Sign out
@@ -668,6 +669,8 @@ export function SignIn() {
               </button>
             </div>
           )}
+
+          <UserDirectory />
 
           {modalOpen && (
             <div className="gl-modal" role="dialog" aria-modal="true" aria-label={editing ? 'Edit property' : 'Add property'}>
