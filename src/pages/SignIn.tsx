@@ -145,6 +145,7 @@ export function SignIn() {
   >([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [tab, setTab] = useState<'properties' | 'members'>('properties');
 
   const slugForUpload = editing ?? slugify(form.name) ?? 'unsorted';
 
@@ -238,6 +239,7 @@ export function SignIn() {
   };
 
   const all = [...estates, ...soldOut.map((s) => ({ ...s }))];
+  const openCount = estates.filter((e) => e.status === 'open').length;
 
   const clearDraft = () => {
     setDraft(null);
@@ -615,40 +617,67 @@ export function SignIn() {
   }
 
   return (
-    <div className="container" style={{ paddingTop: 40, paddingBottom: 80 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-        <LogoMark size={34} />
-        <h1 className="h3" style={{ margin: 0 }}>Green Lakes admin</h1>
-        <span className="tiny" style={{ marginLeft: 'auto' }}>{user.email}</span>
-        <button className="btn btn--sm" type="button" onClick={() => { void signOut(getAdminAuth()); }}>
-          Sign out
+    <div className="container admin-shell">
+      <header className="admin-header">
+        <div className="admin-header__brand">
+          <LogoMark size={36} />
+          <div>
+            <p className="admin-header__eyebrow">Green Lakes</p>
+            <h1 className="admin-header__title">Admin</h1>
+            <p className="tiny admin-header__meta">Signed in as {user.email}</p>
+          </div>
+        </div>
+        <div className="admin-header__side">
+          <div className="admin-summary" aria-label="Catalogue summary">
+            <span><strong>{all.length}</strong> properties</span>
+            <span><strong>{openCount}</strong> open</span>
+            <span><strong>{soldOut.length}</strong> sold out</span>
+          </div>
+          <button className="btn btn--sm btn--light" type="button" onClick={() => { void signOut(getAdminAuth()); }}>
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <div className="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'properties'}
+          className="admin-tab"
+          onClick={() => setTab('properties')}
+        >
+          Properties
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'members'}
+          className="admin-tab"
+          onClick={() => setTab('members')}
+        >
+          Members
         </button>
       </div>
 
-      {error && <p className="tiny" style={{ marginTop: 12, color: '#a33b2e' }}>{error}</p>}
-      {notice && <p className="tiny" style={{ marginTop: 12, color: '#3f6b3a' }}>{notice}</p>}
+      {error && <p className="admin-message is-error">{error}</p>}
+      {notice && <p className="admin-message is-success">{notice}</p>}
 
-      <div style={{ marginTop: 20, display: 'grid', gap: 10 }}>
-        {all.map((e) => (
-          <div key={e.slug} className="chart-card" style={{ padding: 16, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-            <div style={{ flex: 1, minWidth: 240 }}>
-              <strong>{e.name}</strong>
-              <div className="tiny" style={{ marginTop: 4 }}>
-                {e.place} · {'status' in e ? (e as { status: string }).status : 'sold out'}
-              </div>
+      {tab === 'properties' ? (
+        <section className="admin-panel" aria-labelledby="admin-properties-title">
+          <div className="admin-panel__head">
+            <div>
+              <p className="eyebrow">Catalogue</p>
+              <h2 className="h3" id="admin-properties-title">Properties</h2>
+              <p className="tiny">Open a live page or edit the listing details.</p>
             </div>
-            <Link className="btn btn--sm btn--light" to={`/estates/${e.slug}`}>View page</Link>
-            <button type="button" className="btn btn--sm" onClick={() => { void startEdit(e.slug); }}>Edit</button>
-          </div>
-        ))}
-      </div>
-
-          <div style={{ marginTop: 24 }}>
-            <button type="button" className="btn" onClick={startAdd}>Add a property</button>
+            <button type="button" className="btn" onClick={startAdd}>
+              Add a property
+            </button>
           </div>
 
           {draft && (
-            <div className="draft-card" style={{ marginTop: 14 }}>
+            <div className="draft-card admin-draft">
               <div style={{ flex: 1, minWidth: 220 }}>
                 <span className="draft-card__tag">Draft</span>
                 <strong style={{ marginLeft: 8 }}>
@@ -670,7 +699,35 @@ export function SignIn() {
             </div>
           )}
 
+          <div className="admin-property-list">
+            {all.map((e) => (
+              <article key={e.slug} className="admin-property">
+                <div className="admin-property__body">
+                  <h3 className="admin-property__name">{e.name}</h3>
+                  <p className="tiny admin-property__meta">
+                    {e.place} · {'status' in e ? (e as { status: string }).status : 'sold out'}
+                  </p>
+                </div>
+                <div className="admin-property__actions">
+                  <Link className="btn btn--sm btn--light" to={`/estates/${e.slug}`}>
+                    View page
+                  </Link>
+                  <button type="button" className="btn btn--sm" onClick={() => { void startEdit(e.slug); }}>
+                    Edit
+                  </button>
+                </div>
+              </article>
+            ))}
+            {all.length === 0 && (
+              <p className="body admin-empty">No properties yet. Add the first one above.</p>
+            )}
+          </div>
+        </section>
+      ) : (
+        <section className="admin-panel" aria-label="Members">
           <UserDirectory />
+        </section>
+      )}
 
           {modalOpen && (
             <div className="gl-modal" role="dialog" aria-modal="true" aria-label={editing ? 'Edit property' : 'Add property'}>
